@@ -2,6 +2,7 @@ let userModel = require("../models/userModel")
 let jwt = require("jsonwebtoken");
 let signature = process.env.JWT_SIGNATURE;
 let bcrypt = require("bcrypt")
+let sendResponse = require("../utils/sendResponse")
 
 exports.login = async function(req,res){
 
@@ -20,8 +21,8 @@ exports.login = async function(req,res){
     if(ismatched){
         //jwt sign and crete token and save in db and give in response
         let token = jwt.sign(user,signature)
-        res.send({
-            "message":"token fetched",
+
+        sendResponse(res, 200, "Token Fetched", {
             "accesToken": token
         })
 
